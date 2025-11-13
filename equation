@@ -1,0 +1,56 @@
+SPX6900-LP Index — Formula Definition
+
+The SPX6900-LP Index measures the liquidity-weighted strength of all
+direct SPX liquidity pools on ETH, Base, and Solana.
+
+Let the set of all discovered SPX pools be:
+
+    U = { p1, p2, ..., pn }
+
+Each pool `pi` has:
+- Liquidity in USD: Liq_i
+- Price of the counter-asset in USD: P_i
+
+## 1. Liquidity Weighting
+
+A square-root liquidity weighting is used (α = 0.5):
+
+    w_i = (Liq_i)^α
+
+Total weight mass:
+
+    W = Σ w_i
+
+Normalized weight:
+
+    w_i_norm = w_i / W
+
+## 2. Pool Contribution
+
+Each pool contributes:
+
+    c_i = w_i_norm * ln(1 + P_i)
+
+The raw, unscaled index is:
+
+    RAW = Σ c_i
+
+## 3. Scaling to 6900
+
+On launch day, we record:
+
+    RAW_launch
+
+The user-facing index is scaled so that the launch value = 6900:
+
+    INDEX = 6900 * (RAW / RAW_launch)
+
+---
+
+### Notes
+
+- Square-root weighting rewards deep liquidity but prevents whales
+  from dominating.
+- ln(1 + P_i) smooths extreme price differences and reduces volatility.
+- Pools that disappear temporarily may use last-known-good data.
+- Data sources: Dexscreener + Birdeye.
